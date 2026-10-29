@@ -1,0 +1,185 @@
+<!--META
+{
+  "title": "联系黄伟成 | 怡保 Rockwills 遗产规划师",
+  "description": "怡保免费遗嘱与信托咨询。欢迎致电、WhatsApp，或每天上午10时至下午5时到 AEON Big Falim 二楼找我们。",
+  "og_image": "og-default",
+  "jsonld": "business",
+  "wa_topic": ""
+}
+META-->
+<!-- 1. 页首 + 快速联系（手机不用滑动就能看到） -->
+<section class="page-hero contact-hero" aria-labelledby="page-title">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="页面路径"><ol><li><a href="index.html">首页</a></li><li><span aria-current="page">联系</span></li></ol></nav>
+    <h1 id="page-title">聊聊你的家庭规划</h1>
+    <p class="lead">免费咨询，不推销、不讲术语。</p>
+    <ul class="action-tiles">
+      <li><a class="action-tile" href="%%TEL%%"><span class="action-tile__icon">[[icon:phone|22]]</span><span><strong>致电</strong><span class="action-tile__sub">%%PHONE%%</span></span>[[icon:arrow|20]]</a></li>
+      <li><a class="action-tile action-tile--wa" href="%%WA%%" data-wa><span class="action-tile__icon">[[icon:whatsapp|24]]</span><span><strong>WhatsApp</strong><span class="action-tile__sub">营业时间内回复</span></span>[[icon:arrow|20]]</a></li>
+      <li><a class="action-tile" href="%%MAPS%%" target="_blank" rel="noopener"><span class="action-tile__icon">[[icon:pin|22]]</span><span><strong>到访</strong><span class="action-tile__sub">怡保 AEON Big Falim 二楼 · 每天上午10时至下午5时 · 欢迎直接到访</span></span>[[icon:arrow|20]]<span class="visually-hidden">（在新分页打开 Google 地图）</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2. 预约表格 + 联系资料 -->
+<section class="section section--warm" aria-labelledby="form-title">
+  <div class="container form-split">
+    <div class="form-panel">
+      <h2 id="form-title" class="h3-size">预约免费咨询</h2>
+      <p class="small muted">能填多少就填多少。资料会在 WhatsApp 中打开，你可以先检查再发送。</p>
+      <form class="form" data-wa-form="consult" data-success="consult-success" novalidate>
+        <div class="form__row form__row--2">
+          <div class="field">
+            <label for="c-name">姓名<span class="field__req" aria-hidden="true">*</span></label>
+            <input id="c-name" name="name" type="text" autocomplete="name" required data-msg="name" aria-describedby="c-name-err">
+            <p class="field__error" id="c-name-err"></p>
+          </div>
+          <div class="field">
+            <label for="c-phone">电话／WhatsApp<span class="field__req" aria-hidden="true">*</span></label>
+            <input id="c-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required data-type="phone" data-msg="phone" placeholder="012-345 6789" aria-describedby="c-phone-err">
+            <p class="field__error" id="c-phone-err"></p>
+          </div>
+        </div>
+        <div class="form__row form__row--2">
+          <div class="field">
+            <label for="c-area">地区</label>
+            <select id="c-area" name="area" data-msg="area">
+              <option value="">请选择</option>
+              <option>怡保 Ipoh</option>
+              <option>万里望 Menglembu</option>
+              <option>巴占 Bercham</option>
+              <option>打扪 Tambun</option>
+              <option>华都牙也 Batu Gajah</option>
+              <option>金宝 Kampar</option>
+              <option>太平 Taiping</option>
+              <option>安顺 Teluk Intan</option>
+              <option>霹雳州其他地区</option>
+              <option>霹雳州以外</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="c-lang">希望使用的语言</label>
+            <select id="c-lang" name="language" data-msg="language">
+              <option value="">请选择</option>
+              <option>英语</option>
+              <option>华语</option>
+              <option>广东话</option>
+              <option>马来语</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" data-group>
+          <fieldset class="fieldset" data-msg="interest">
+            <legend>我想了解</legend>
+            <div class="choice-grid choice-grid--2">
+              <label class="choice"><input type="checkbox" name="interest" value="will" data-text="缮写遗嘱">缮写遗嘱</label>
+              <label class="choice"><input type="checkbox" name="interest" value="foreign-will" data-text="海外遗嘱">海外遗嘱</label>
+              <label class="choice"><input type="checkbox" name="interest" value="trust" data-text="信托服务">信托服务</label>
+              <label class="choice"><input type="checkbox" name="interest" value="custody" data-text="遗嘱保管">遗嘱保管</label>
+              <label class="choice"><input type="checkbox" name="interest" value="executor" data-text="遗嘱执行人／遗产管理服务">遗嘱执行人／遗产管理服务</label>
+              <label class="choice"><input type="checkbox" name="interest" value="advisory" data-text="企业传承">企业传承</label>
+              <label class="choice"><input type="checkbox" name="interest" value="talk" data-text="遗产规划讲座">遗产规划讲座</label>
+              <label class="choice"><input type="checkbox" name="interest" value="not-sure" data-text="还不确定">还不确定</label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="field">
+          <fieldset class="fieldset" data-msg="place">
+            <legend>希望在哪里见面？</legend>
+            <div class="choice-grid choice-grid--3">
+              <label class="choice"><input type="radio" name="place" value="centre" data-text="怡保服务中心">怡保服务中心</label>
+              <label class="choice"><input type="radio" name="place" value="home" data-text="我家">我家</label>
+              <label class="choice"><input type="radio" name="place" value="office" data-text="我的办公室">我的办公室</label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="form__row">
+          <div class="field">
+            <fieldset class="fieldset" data-msg="day">
+              <legend>希望的日子</legend>
+              <div class="choice-grid choice-grid--2">
+                <label class="choice"><input type="radio" name="day" value="weekday" data-text="平日">平日</label>
+                <label class="choice"><input type="radio" name="day" value="weekend" data-text="周末">周末</label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="field">
+            <fieldset class="fieldset" data-msg="time">
+              <legend>希望的时段</legend>
+              <div class="choice-grid choice-grid--2">
+                <label class="choice"><input type="radio" name="time" value="morning" data-text="上午（10时至1时）">上午（10时至1时）</label>
+                <label class="choice"><input type="radio" name="time" value="afternoon" data-text="下午（1时至5时）">下午（1时至5时）</label>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+        <div class="field">
+          <label for="c-msg">留言（可不填）</label>
+          <textarea id="c-msg" name="message" maxlength="500" data-msg="message" data-counter="c-msg-count" aria-describedby="c-msg-count"></textarea>
+          <p class="char-count" id="c-msg-count"></p>
+        </div>
+        <div class="field">
+          <label class="check"><input type="checkbox" name="consent" required aria-describedby="c-consent-err"><span>我同意黄伟成就这项询问使用我的资料与我联系，详情见<a href="privacy.html">《隐私声明》</a>。</span></label>
+          <p class="field__error" id="c-consent-err"></p>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="c-web">请留空</label><input id="c-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="form__actions"><button class="btn btn--whatsapp btn--lg" type="submit">[[icon:whatsapp|22]]<span>通过 WhatsApp 发送</span></button></div>
+      </form>
+      <div class="form-success" id="consult-success" role="status">
+        <h3>谢谢<span data-first-name data-prefix=""></span>！</h3>
+        <p>WhatsApp 应该已经打开，并带上你的资料。如果没有打开，请致电 <a href="%%TEL%%">%%PHONE%%</a>。</p>
+        <p><a class="btn-link" href="index.html">返回首页[[icon:arrow|20]]</a></p>
+      </div>
+    </div>
+
+    <aside class="details-card" aria-label="联系资料">
+      <div class="details-card__top">
+        <div class="details-card__photo">[[slot:contact-portrait|黄伟成]]</div>
+        <div>
+          <span class="brand__mark">WWS</span>
+          <span class="details-card__name">黄伟成</span>
+          <span class="details-card__role">Rockwills 持牌高级遗产规划师<br>Rockwills 怡保遗嘱与信托服务</span>
+        </div>
+      </div>
+      <ul class="info-list">
+        <li>[[icon:pin]]<span>%%ADDRESS%%<br><button class="copy-btn" type="button" data-copy="%%ADDRESS%%" data-toast="toast-address">[[icon:copy|16]]复制地址</button><span class="copy-toast" id="toast-address" aria-live="polite"></span></span></li>
+        <li>[[icon:clock]]<span>每天 上午10时至下午5时</span></li>
+        <li>[[icon:phone]]<span><a href="%%TEL%%">%%PHONE%%</a><br><button class="copy-btn" type="button" data-copy="%%PHONE%%" data-toast="toast-phone">[[icon:copy|16]]复制号码</button><span class="copy-toast" id="toast-phone" aria-live="polite"></span></span></li>
+        <li>[[icon:whatsapp]]<span><a href="%%WA%%" data-wa>WhatsApp %%PHONE%%</a></span></li>
+      </ul>
+      <p class="details-card__notes">英语、华语、广东话、马来语<br>建议预约 · 欢迎直接到访 · 可上门到府或到办公室</p>
+      [[slogan]]
+    </aside>
+  </div>
+</section>
+
+<!-- 3. 地图 -->
+<section class="section" aria-labelledby="map-title">
+  <div class="container">
+    <div class="split">
+      <div>
+        <h2 id="map-title">怎么找到我们</h2>
+        <p>怡保 AEON Big Falim 二楼。</p>
+        <!-- TODO: 补上在商场里的具体位置和停车提示 -->
+        <p class="small muted">%%ADDRESS%%</p>
+        <a class="btn btn--secondary" href="%%MAPS%%" target="_blank" rel="noopener">[[icon:map|20]]<span>导航前往</span><span class="visually-hidden">（在新分页打开）</span></a>
+      </div>
+      [[slot:contact-office-entrance|位于 AEON Big Falim 的 Rockwills 服务中心入口]]
+    </div>
+    <iframe class="map-frame mt-7" title="地图：位于怡保 AEON Big Falim 的 Rockwills 怡保遗嘱与信托服务" src="https://www.google.com/maps?q=AEON+Big+Falim+Ipoh,+Jalan+Lahat,+30200+Ipoh,+Perak&amp;output=embed&amp;hl=zh-CN" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  </div>
+</section>
+
+<!-- 4. 接下来 -->
+<section class="section section--warm" aria-labelledby="next-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 id="next-title">接下来会怎样</h2>
+    </div>
+    <ol class="steps">
+      <li class="step reveal"><span class="step__num" aria-hidden="true">1</span><h3>我回复你，确认时间</h3><p>我会联系你，安排一个适合你的时间。</p></li>
+      <li class="step reveal"><span class="step__num" aria-hidden="true">2</span><h3>我们见面</h3><p>在怡保服务中心、你家或你的办公室。</p></li>
+      <li class="step reveal"><span class="step__num" aria-hidden="true">3</span><h3>由你决定</h3><p>没有任何义务，慢慢考虑。</p></li>
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>{{DOMAIN}}/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="{{DOMAIN}}/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans-MY" href="{{DOMAIN}}/cn/"/>
+  </url>
+  <url>
+    <loc>{{DOMAIN}}/cn/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="{{DOMAIN}}/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans-MY" href="{{DOMAIN}}/cn/"/>
+  </url>
+  <url>
+    <loc>{{DOMAIN}}/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="{{DOMAIN}}/about.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans-MY" href="{{DOMAIN}}/cn/about.html"/>
+  </url>
+  <url>
+    <loc>{{DOMAIN}}/cn/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="{{DOMAIN}}/about.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans-MY" href="{{DOMAIN}}/cn/about.html"/>
+  </url>
+  <url>
+    <loc>{{DOMAIN}}/services.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="{{DOMAIN}}/services.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans-MY" href="{{DOMAIN}}/cn/services.html"/>
+  </url>
+  <url>
+    <loc>{{DOMAIN}}/cn/services.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="{{DOMAIN}}/services.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans-MY" href="{{DOMAIN}}/cn/services.html"/>
+  </url>
+  <url>
+    <loc>{{DOMAIN}}/will-writing.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="{{DOMAIN}}/will-writing.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans-MY" href="{{DOMAIN}}/cn/will-writing.html"/>
+  </url>
+  <url>
+    <loc>{{DOMAIN}}/cn/will-writing.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="{{DOMAIN}}/will-writing.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans-MY" href="{{DOMAIN}}/cn/will-writing.html"/>
+  </url>
+  <url>
+    <loc>{{DOMAIN}}/trusts.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="{{DOMAIN}}/trusts.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans-MY" href="{{DOMAIN}}/cn/trusts.html"/>
+  </url>
+  <url>
+    <loc>{{DOMAIN}}/cn/trusts.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="{{DOMAIN}}/trusts.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans-MY" href="{{DOMAIN}}/cn/trusts.html"/>
+  </url>
+  <url>
+    <loc>{{DOMAIN}}/do-i-need-a-will.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="{{DOMAIN}}/do-i-need-a-will.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans-MY" href="{{DOMAIN}}/cn/do-i-need-a-will.html"/>
+  </url>
+  <url>
+    <loc>{{DOMAIN}}/cn/do-i-need-a-will.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="{{DOMAIN}}/do-i-need-a-will.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans-MY" href="{{DOMAIN}}/cn/do-i-need-a-will.html"/>
+  </url>
+  <url>
+    <loc>{{DOMAIN}}/talks.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="{{DOMAIN}}/talks.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans-MY" href="{{DOMAIN}}/cn/talks.html"/>
+  </url>
+  <url>
+    <loc>{{DOMAIN}}/cn/talks.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="{{DOMAIN}}/talks.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans-MY" href="{{DOMAIN}}/cn/talks.html"/>
+  </url>
+  <url>
+    <loc>{{DOMAIN}}/talk-utar-will-trust.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="{{DOMAIN}}/talk-utar-will-trust.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans-MY" href="{{DOMAIN}}/cn/talk-utar-will-trust.html"/>
+  </url>
+  <url>
+    <loc>{{DOMAIN}}/cn/talk-utar-will-trust.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="{{DOMAIN}}/talk-utar-will-trust.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans-MY" href="{{DOMAIN}}/cn/talk-utar-will-trust.html"/>
+  </url>
+  <url>
+    <loc>{{DOMAIN}}/resources.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="{{DOMAIN}}/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans-MY" href="{{DOMAIN}}/cn/resources.html"/>
+  </url>
+  <url>
+    <loc>{{DOMAIN}}/cn/resources.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="{{DOMAIN}}/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans-MY" href="{{DOMAIN}}/cn/resources.html"/>
+  </url>
+  <url>
+    <loc>{{DOMAIN}}/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="{{DOMAIN}}/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans-MY" href="{{DOMAIN}}/cn/contact.html"/>
+  </url>
+  <url>
+    <loc>{{DOMAIN}}/cn/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="{{DOMAIN}}/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans-MY" href="{{DOMAIN}}/cn/contact.html"/>
+  </url>
+  <url>
+    <loc>{{DOMAIN}}/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="{{DOMAIN}}/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans-MY" href="{{DOMAIN}}/cn/privacy.html"/>
+  </url>
+  <url>
+    <loc>{{DOMAIN}}/cn/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="{{DOMAIN}}/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans-MY" href="{{DOMAIN}}/cn/privacy.html"/>
+  </url>
+</urlset>

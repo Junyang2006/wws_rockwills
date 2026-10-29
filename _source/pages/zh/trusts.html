@@ -1,0 +1,232 @@
+<!--META
+{
+  "title": "怡保信托服务 | 保险信托与家庭信托 | 黄伟成",
+  "description": "怡保保险信托、家庭信托与特殊需要信托，由 Rockwills Trustee Berhad 提供。欢迎预约黄伟成免费咨询。",
+  "og_image": "og-default",
+  "wa_topic": "信托服务"
+}
+META-->
+<!-- 1. 页首 -->
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="container page-hero__grid">
+    <div>
+      <nav class="breadcrumb" aria-label="页面路径"><ol><li><a href="index.html">首页</a></li><li><a href="services.html">服务</a></li><li><span aria-current="page">信托服务</span></li></ol></nav>
+      <p class="eyebrow">我想保障特定的家人</p>
+      <h1 id="page-title">用信托，保护你爱的人</h1>
+      <p class="lead">遗嘱写明谁得到什么；信托还能决定他们在什么时候、以什么方式、为了什么用途领取。而且信托资产通常不必等遗嘱认证，就能发放。</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="contact.html?service=trust">预约免费咨询</a>
+        <a class="btn btn--whatsapp" href="%%WA%%" data-wa>[[icon:whatsapp|20]]<span>WhatsApp 我</span></a>
+      </div>
+    </div>
+    <div class="page-hero__media page-hero__media--wide">
+      [[slot:trusts-hero|证券交易所建筑，示意金融资产|img-slot--dark]]
+    </div>
+  </div>
+</section>
+
+<!-- 合规说明（页脚也有） -->
+<section class="section section--tight" aria-label="谁管理你的信托">
+  <div class="container split quote-split">
+    <div class="reveal">[[quote:trust|md]]</div>
+    <p class="note-box note-box--plain small reveal">由 Rockwills 加盟商和遗产规划师推广的信托服务，均由 Rockwills Trustee Berhad 提供。Rockwills Trustee Berhad 是根据《Trust Companies Act 1949》注册的信托公司。</p>
+  </div>
+</section>
+
+<!-- 2. 遗嘱 vs 信托 -->
+<section class="section" aria-labelledby="vs-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 id="vs-title">遗嘱还是信托？通常两者都需要</h2>
+      <p>大部分家庭先立遗嘱，再为需要额外保障的家人加上信托。</p>
+    </div>
+    <div class="compare-toggle" data-compare="cmp-trust" role="group" aria-label="选择要显示的一栏">
+      <button class="pill" type="button" data-show="a" aria-pressed="true">遗嘱</button>
+      <button class="pill" type="button" data-show="b" aria-pressed="false">信托</button>
+    </div>
+    <table class="compare reveal" id="cmp-trust" data-show="a">
+      <caption class="visually-hidden">遗嘱与信托的差别</caption>
+      <thead>
+        <tr><th scope="col"><span class="visually-hidden">项目</span></th><th scope="col" class="compare__a">遗嘱</th><th scope="col" class="compare__b compare__good">信托</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">什么时候生效</th><td class="compare__a">你离世后，经过遗嘱认证</td><td class="compare__b compare__good">现在就设立；在你生前和身后都能运作</td></tr>
+        <tr><th scope="row">款项怎么发放</th><td class="compare__a">通常一次过分配</td><td class="compare__b compare__good">可以分期，用在指定用途，例如学费、医药费或每月生活费</td></tr>
+        <tr><th scope="row">家人等多久</th><td class="compare__a">要等遗嘱认证</td><td class="compare__b compare__good">信托资产不属于遗产，不必等遗嘱认证就能发放</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 3. 找到适合你的信托 -->
+<section class="section section--warm" aria-labelledby="finder-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 id="finder-title">找到适合你的信托</h2>
+      <p>你想保护的是谁，或是什么？</p>
+    </div>
+    <div class="pill-row" role="group" aria-label="筛选信托" data-filter-group="trust-list" data-filter-status="trust-status">
+      <button class="pill" type="button" data-filter="all" aria-pressed="true">全部</button>
+      <button class="pill" type="button" data-filter="children" aria-pressed="false">[[icon:child|18]]孩子</button>
+      <button class="pill" type="button" data-filter="parents" aria-pressed="false">[[icon:elder|18]]父母</button>
+      <button class="pill" type="button" data-filter="myself" aria-pressed="false">[[icon:self|18]]自己</button>
+      <button class="pill" type="button" data-filter="business" aria-pressed="false">[[icon:briefcase|18]]事业</button>
+      <button class="pill" type="button" data-filter="insurance" aria-pressed="false">[[icon:shield|18]]保险赔偿金</button>
+      <button class="pill" type="button" data-filter="pets" aria-pressed="false">[[icon:paw|18]]宠物</button>
+    </div>
+    <p class="filter-status" id="trust-status" aria-live="polite"></p>
+    <div class="trust-grid" id="trust-list">
+      <article class="trust-card" data-for="children parents myself insurance">
+        <span class="trust-card__icon">[[icon:shield]]</span>
+        <h3>保险信托</h3>
+        <p>把保险赔偿金用在孩子的教育和医药费、父母的生活费，或你自己丧失行为能力时的照顾。也可以加入偿还债务的指示。</p>
+        <p class="trust-card__for"><strong>适合：</strong>有人寿保险、孩子还小的父母。</p>
+        <a class="btn-link" href="%%WA%%" data-wa data-wa-topic="保险信托">询问这项信托<span class="visually-hidden">：保险信托</span>[[icon:arrow|20]]</a>
+      </article>
+      <article class="trust-card" data-for="insurance children">
+        <span class="trust-card__icon">[[icon:document]]</span>
+        <h3>人寿保单信托</h3>
+        <p>以较低成本，确保人寿保单的赔偿金按照你的意愿管理和分配。</p>
+        <p class="trust-card__for"><strong>适合：</strong>有人寿保单、想要简单安排的人。</p>
+        <a class="btn-link" href="%%WA%%" data-wa data-wa-topic="人寿保单信托（Life Policy Trust）">询问这项信托<span class="visually-hidden">：人寿保单信托</span>[[icon:arrow|20]]</a>
+      </article>
+      <article class="trust-card" data-for="children parents">
+        <span class="trust-card__icon">[[icon:users]]</span>
+        <h3>家庭信托（特定用途）</h3>
+        <p>为指定的人或用途预留资产，例如年迈的父母、孩子的教育或慈善。这些资产不属于遗产，可以顺利交给受益人。</p>
+        <p class="trust-card__for"><strong>适合：</strong>想照顾几个人或几项用途的人。</p>
+        <a class="btn-link" href="%%WA%%" data-wa data-wa-topic="家庭信托">询问这项信托<span class="visually-hidden">：家庭信托</span>[[icon:arrow|20]]</a>
+      </article>
+      <article class="trust-card" data-for="children">
+        <span class="trust-card__icon">[[icon:heart]]</span>
+        <h3>特殊需要信托</h3>
+        <p>即使你离世、残障或患上严重疾病，特殊需要的孩子仍能得到长期照顾和资金。</p>
+        <p class="trust-card__for"><strong>适合：</strong>孩子有特殊需要的父母。</p>
+        <a class="btn-link" href="%%WA%%" data-wa data-wa-topic="特殊需要信托">询问这项信托<span class="visually-hidden">：特殊需要信托</span>[[icon:arrow|20]]</a>
+      </article>
+      <article class="trust-card" data-for="parents">
+        <span class="trust-card__icon">[[icon:elder]]</span>
+        <h3>长者照护信托</h3>
+        <p>万一你发生不测，年迈的父母仍能继续得到照顾和经济支持。</p>
+        <p class="trust-card__for"><strong>适合：</strong>负担父母生活的成年子女。</p>
+        <a class="btn-link" href="%%WA%%" data-wa data-wa-topic="长者照护信托（Elder Care Trust）">询问这项信托<span class="visually-hidden">：长者照护信托</span>[[icon:arrow|20]]</a>
+      </article>
+      <article class="trust-card" data-for="myself">
+        <span class="trust-card__icon">[[icon:self]]</span>
+        <h3>自我照护信托</h3>
+        <p>为你自己的照护和医疗需要保留资产，在严重疾病或丧失心智能力等情况下启动。</p>
+        <p class="trust-card__for"><strong>适合：</strong>为自己晚年做准备的人。</p>
+        <a class="btn-link" href="%%WA%%" data-wa data-wa-topic="自我照护信托（Self Care Trust）">询问这项信托<span class="visually-hidden">：自我照护信托</span>[[icon:arrow|20]]</a>
+      </article>
+      <article class="trust-card" data-for="children parents myself">
+        <span class="trust-card__icon">[[icon:check-circle]]</span>
+        <h3>简易信托</h3>
+        <p>简单实用的信托，提供基本保障，让资产顺利交给你爱的人。</p>
+        <p class="trust-card__for"><strong>适合：</strong>第一次设立信托、想要简单的人。</p>
+        <a class="btn-link" href="%%WA%%" data-wa data-wa-topic="简易信托（Lite Trust）">询问这项信托<span class="visually-hidden">：简易信托</span>[[icon:arrow|20]]</a>
+      </article>
+      <article class="trust-card" data-for="business">
+        <span class="trust-card__icon">[[icon:briefcase]]</span>
+        <h3>股份买卖信托</h3>
+        <p>适合生意伙伴：事先议定公平价格和付款方式，通常以人寿保险作为资金，让生意继续运作，你的家人也能以现金拿到合理价值。</p>
+        <p class="trust-card__for"><strong>适合：</strong>有两位或以上合伙人的公司。</p>
+        <a class="btn-link" href="%%WA%%" data-wa data-wa-topic="股份买卖信托（Buy-Sell Trust）">询问这项信托<span class="visually-hidden">：股份买卖信托</span>[[icon:arrow|20]]</a>
+      </article>
+      <article class="trust-card" data-for="business">
+        <span class="trust-card__icon">[[icon:building]]</span>
+        <h3>一人公司信托</h3>
+        <p>适合一人公司（OPC）：股份不必等遗嘱认证就能转给接班人；你在世时保有完全控制权，也可以随时修改指示。</p>
+        <p class="trust-card__for"><strong>适合：</strong>一人公司的东主。</p>
+        <a class="btn-link" href="%%WA%%" data-wa data-wa-topic="一人公司信托（OPC Trust）">询问这项信托<span class="visually-hidden">：一人公司信托</span>[[icon:arrow|20]]</a>
+      </article>
+      <article class="trust-card" data-for="pets">
+        <span class="trust-card__icon">[[icon:paw]]</span>
+        <h3>宠物信托</h3>
+        <p>Rockwills 是马来西亚第一家提供宠物信托的公司。你可以指定照顾者，并预留资金照顾宠物。</p>
+        <p class="trust-card__for"><strong>适合：</strong>担心宠物以后没人照顾的主人。</p>
+        <a class="btn-link" href="%%WA%%" data-wa data-wa-topic="宠物信托">询问这项信托<span class="visually-hidden">：宠物信托</span>[[icon:arrow|20]]</a>
+      </article>
+      <article class="trust-card" data-for="children parents">
+        <span class="trust-card__icon">[[icon:coins]]</span>
+        <h3>年金信托</h3>
+        <p>把收入，例如投资房产的租金，有系统地交给你的配偶、孩子或亲人。</p>
+        <p class="trust-card__for"><strong>适合：</strong>房产投资者。</p>
+        <a class="btn-link" href="%%WA%%" data-wa data-wa-topic="年金信托（Annuity Trust）">询问这项信托<span class="visually-hidden">：年金信托</span>[[icon:arrow|20]]</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 重点：保险信托 -->
+<section class="section" aria-labelledby="ins-title">
+  <div class="container split">
+    <div class="reveal">
+      <p class="eyebrow">重点介绍</p>
+      <h2 id="ins-title">为什么<span class="hl">保险信托</span>这么重要</h2>
+      <p>对大部分家庭来说，保险赔偿金是家人会收到的最大一笔钱。保险信托确保这笔钱照你原本的打算交到他们手上。</p>
+      <ul class="checklist">
+        <li>[[icon:check]]<span><strong>照你的方式发放。</strong>用在指定用途，例如学费；也可以选择分期，而不是一次过。</span></li>
+        <li>[[icon:check]]<span><strong>家人拿得更快。</strong>放进信托的保单不属于遗产，不必等遗嘱认证或遗产管理书。</span></li>
+        <li>[[icon:check]]<span><strong>受益人不必奔波。</strong>由受托人代为处理保险公司的手续。</span></li>
+        <li>[[icon:check]]<span><strong>不受保险提名限制。</strong>任何人或机构都可以成为受益人。</span></li>
+        <li>[[icon:check]]<span><strong>随时可以修改。</strong>你在世时，可以随时更新指示。</span></li>
+      </ul>
+    </div>
+    <div class="media-frame reveal">[[slot:trusts-insurance-spotlight|查看文件的人]]</div>
+  </div>
+</section>
+
+<!-- 5. 重点：企业主 -->
+<section class="section section--warm" aria-labelledby="biz-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 id="biz-title">给企业主</h2>
+      <p>让生意继续运作，也让家人得到照顾。</p>
+    </div>
+    <div class="card-grid card-grid--2">
+      <div class="dark-card reveal">
+        <h3>股份买卖信托</h3>
+        <ul class="checklist">
+          <li>[[icon:check]]<span>事先与合伙人议定公平价格</span></li>
+          <li>[[icon:check]]<span>顺利交接，不会有缺乏经验的继承人突然介入</span></li>
+          <li>[[icon:check]]<span>以人寿保险作为资金</span></li>
+          <li>[[icon:check]]<span>由公正的受托人保障双方家庭和合伙人</span></li>
+          <li>[[icon:check]]<span>你的股份变成家人手上的现金</span></li>
+        </ul>
+      </div>
+      <div class="dark-card reveal">
+        <h3>一人公司信托</h3>
+        <ul class="checklist">
+          <li>[[icon:check]]<span>股份快速转给接班人</span></li>
+          <li>[[icon:check]]<span>在世时完全掌控：你仍是受托人和董事</span></li>
+          <li>[[icon:check]]<span>信托转由 Rockwills 担任受托人之前，不收受托人年费</span></li>
+          <li>[[icon:check]]<span>随时可以修改指示</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="mt-4"><a class="btn-link" href="services.html#advisory">聊聊企业传承[[icon:arrow|20]]</a></p>
+  </div>
+</section>
+
+<!-- 6. 预付遗产管理 + 7. 结尾 -->
+<section class="section section--tight" aria-labelledby="prepaid-title">
+  <div class="container container--narrow">
+    <div class="note-box reveal">
+      <h2 id="prepaid-title" class="h3-size">预付遗产管理（Prepaid Gold / Silver）</h2>
+      <p>现在就锁定遗产管理费用，对抗通胀，你的受益人日后也能享有遗产管理折扣。</p>
+      <p class="small">条款以 Rockwills 为准，欢迎询问最新详情。</p>
+    </div>
+    <p class="disclaimer">本页只提供一般资讯，不构成法律或税务意见。信托服务由 Rockwills Trustee Berhad 提供。</p>
+  </div>
+</section>
+
+<section class="section section--ink cta-band" aria-labelledby="cta-title">
+  <div class="container">
+    <h2 id="cta-title">不知道哪一种信托适合你？</h2>
+    <p class="lead">告诉我你想保护谁，我为你一一说明。</p>
+    <div class="btn-row">
+      <a class="btn btn--primary btn--lg" href="contact.html?service=trust">预约免费咨询</a>
+      <a class="btn btn--whatsapp btn--lg" href="%%WA%%" data-wa>[[icon:whatsapp|22]]<span>WhatsApp 我</span></a>
+    </div>
+  </div>
+</section>

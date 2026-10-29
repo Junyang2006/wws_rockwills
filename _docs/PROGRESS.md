@@ -1,0 +1,81 @@
+# Progress log (update after every finished file)
+
+Resume procedure: read `_docs/SPEC.md`, then this file. Check the last file marked
+IN PROGRESS for completeness; if incomplete, rewrite it fully. Then continue from "Next".
+
+## Stage 0 — spec & structure
+- [x] _docs/PROMPT.md (v2 prompt pack, converted)
+- [x] _docs/SPEC.md
+- [x] _docs/PROGRESS.md
+- [x] folder structure + build.py + templates
+
+## Stage 1 — shared + home (STOP for user approval after this)
+- [x] assets/css/style.css (contrast checked: all text passes AA; slogan on light bg uses --gold-slogan)
+- [x] assets/js/main.js (all modules; initSelfCheck is a STUB — implement fully inside main.js in Stage 3)
+- [x] templates (head, header, footer) EN + ZH — inside _source/build.py
+- [x] index (EN) / cn/index (ZH)
+- [x] screenshots 375 + 1280 + 1440 fold, both languages; menu/dropdown/form/WhatsApp tested
+- [x] synced to device as zip (device shell unavailable; use SendUserFile + device_commit_files)
+- [x] USER APPROVAL of home page design (2026-10-29: "看起来不错")
+
+## Stage 2
+- [x] EN: about, services, will-writing, trusts (written, built, shot)
+- [x] ZH: about, services, will-writing, trusts (rewritten in Chinese, built, shot, filter/compare/WhatsApp tested)
+- [x] fixes: trust-tiles overflow at 375 (2 cols + last spans); shot.py overflow check now compares scrollWidth to viewport width w (is_mobile made innerWidth grow); filter 'All' status text
+- [x] synced to device as zip
+
+## Stage 3
+- [x] do-i-need-a-will (quiz engine in main.js: QUIZ_ORDER, QUIZ_RULES, COVERED_BY_CURRENT_WILL, I18N.*.quiz)
+- [x] talks  - [x] resources (GUIDES in main.js, FAQ JSON-LD 17 Qs, 2 TODO answers excluded)  - [x] contact  - [x] privacy  - [x] 404 (<base href> for Netlify)
+- [x] tested: quiz keyboard/refresh/back/retake/WA text, all 8 slugs, form errors+focus, WA messages (no 'undefined'), copy, FAQ search+empty, guide filter, 404 at deep URL, no overflow at 320/375/768/1280
+- [x] synced to device as zip
+
+## Stage 4
+- [x] language menu: drop-down with flag icons (UK for EN, China for ZH as the owner asked; SHOW_FLAGS toggle in build.py); phones < 480px: menu inside the ☰ panel
+- [x] _source/qa.py whole-site check (verified by planting 10 errors; all caught) — 0 problems; --browser: no overflow / JS errors at 320/375/768/1280
+- [x] IMAGE_MANIFEST.md (28 slots)  - [x] README.md (final)  - [x] robots/sitemap  - [x] final sync
+
+## Next
+BUILD COMPLETE. Waiting for: photos (place per IMAGE_MANIFEST.md, swap .img-slot divs for <img>), {{STORY_EN}}/{{STORY_ZH}}, TODO confirmations (python3 _source/qa.py lists them), {{DOMAIN}}. Owner plans to adjust colours later (tokens in style.css section 2).
+Add new image slots to SLOTS in _source/build.py before using them.
+
+## Notes / decisions log
+- 2026-10-28: user approved building here; device folder C:\Users\Surface Laptop 4\Downloads\WWS;
+  stop after home page for approval.
+- 2026-10-28: fonts self-hosted (Montserrat 700/800, Inter 400–700) instead of Google Fonts; Chinese uses
+  system fonts (PingFang / Microsoft YaHei / Noto). Faster and no third-party requests.
+- 2026-10-28: JSON-LD uses "brand": Rockwills instead of parentOrganization (franchise, not owned).
+- 2026-10-28: floating WhatsApp button hidden < 640px because the bottom Call/WhatsApp bar covers it.
+- 2026-10-28: credentials line uses gold dots (bars looked broken when the line wrapped).
+- 2026-10-28: slogan band kept on gold-100; slogan text #A97E14 on light, #D4A72C on dark (contrast).
+- 2026-10-28: Chinese slogan line = Rockwills' own: 我想给你最好的。
+- QA tools: python3 _source/build.py ; PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers python3 _source/shot.py <pages>
+- 2026-10-29: self-check: if the visitor's Will was updated in the last 5 years, spouse/ex-spouse/guardian/assets are shown as 'worth checking', not counted as gaps (otherwise a person with a fresh Will would be told their family faces real difficulties).
+- 2026-10-29: contact 'What happens next' step 1 avoids promising a reply time (not confirmed).
+- 2026-10-29: privacy notice states no tracking cookies (true today); update it if analytics is added.
+- 2026-10-29: flags are SVG files (Windows does not show flag emoji). Advised the owner that flags stand for countries, not languages, and that a China flag on a Malaysian site may read as 'services for China'; built as asked with a one-line switch to turn flags off.
+- 2026-10-29: Rockwills-style first-person lines added via QUOTES + [[quote:key|md]] in build.py (custody, executor, wealth on services; foreign on will-writing; trust on trusts; plan on do-i-need-a-will; Palahniuk legacy quote on about). Chinese sub-lines are our own (Rockwills has no official Chinese versions).
+- 2026-10-29: home data bars reordered: RM90 billion frozen assets, 63%, 1958 (+ distribution table from Distribution Act 1958 s.6, in-law / partner / no-relatives notes, closing question). "2 witnesses" bar removed. NOTE: RM90b is NOT a Parliament figure: it is As-Salihin Trustee's RM70b–RM90b estimate (Malay Mail, 2021); a government reply in Parliament (23 Oct 2024) called a larger RM100b figure inaccurate. Source line says so.
+
+## 2026-10-29 — Talks page revision and consultation wording
+- Baseline: rebuilt supplied `WWS-website kkk.zip`; qa checked 22 pages with 0 problems.
+- Removed the entire talks-strip-1/2/3/4 block in EN/ZH and removed those entries from the slot registry. Generated IMAGE_MANIFEST.md no longer lists them.
+- Formats: Talk / Online talk / At our centre; removed format durations and Small groups; revised the first two descriptions. Centre description retained. Invitation form options and the topics closing sentence now match the new formats and omit the old duration ranges.
+- Removed the educational/optional-private-follow-up sentence in both languages.
+- Added Past Speaking Engagements above Talk Topics: one full-width clickable UTAR record, one cover-photo slot, summary, no date/time on the listing.
+- Added `talk-utar-will-trust.html` in EN/ZH with matching language switch, shared navigation, sitemap entries, source link, return link and two photo slots. Site now has 24 generated HTML pages (12 per language); the additional detail pair is explicitly requested by this revision.
+- IMPORTANT INCOMPLETE CONTENT: supplied UTAR article could not be retrieved (decoding error/timeouts/HTTP 503). UTAR news index identifies “Will and trust planning”; speaker/lecture hall supplied by owner. Do not infer event date from URL. Exact event date/time, organiser, audience and complete event account are TODO in both detail sources. Current page is a provisional record, NOT a completed account of the article. Owner should supply article text/PDF/screenshots to finish it.
+- New image slots: talks-utar-cover (4:3), talks-utar-detail-1 and talks-utar-detail-2 (16:9). Photos not supplied: all three remain placeholders. Existing placeholder renderer is unchanged.
+- Replaced first-consultation-free wording with Free consultation / 免费咨询 throughout source pages, metadata, FAQ and business JSON-LD. No perpetual-free claim added. This user instruction supersedes the old first-consultation wording in SPEC.md; SPEC itself was not edited.
+- Validation: build + qa after the consultation change (22 pages) and after talks/detail changes (24 pages): 0 problems. Additional static checks cover removed wording/slots, paired detail pages, listing ordering and image counts. Browser visual QA unavailable: no installed browser; browser download failed. Existing unrelated TODOs remain open.
+
+## 2026-10-30 — Supplied photos and complete UTAR event report
+- Baseline: latest owner-supplied `WWS-website-updated(1).zip`; build + qa passed on 24 pages before changes.
+- Connected `[[slot:...]]` macros to real images through slot_html: discover matching WebP/PNG/JPG/JPEG in assets/img; preserve placeholder when no photo exists. EN/ZH paths, alt text, fixed ratios, responsive cover cropping, lazy loading and eager hero portraits are supported. No generated HTML was edited by hand.
+- Processed the 16 supplied files into 20 WebP image slots. Personal portrait reused in home-hero-portrait, home-meet-portrait (3:4), about-hero-portrait and contact-portrait (square head-and-shoulders), with user-authorised crops and original facial appearance/transparency retained.
+- Matched supplied home-strip-tal to home-strip-talk, vault door to services-custody-vault, and services-advisory2 to a second image slot in the existing Advisory section. Other named photos follow their matching slots. Image alt descriptions describe the supplied scenes, without identifying stock-photo people as Wong Wai Sing or his clients.
+- UTAR: talks-utar-detail pic used for talks-utar-cover and talks-utar-detail-1; talk-utar-details2 pic used for talks-utar-detail-2. Both detail frames are 4:3 and capped at 520px width. The second supplied file is a very wide composite: contain fitting preserves both presentations inside its 4:3 frame rather than cutting people out.
+- Replaced provisional UTAR detail EN/ZH with the owner's supplied complete article and Chinese translation, including CEE, both speakers, the event date 4 April 2019, discussion topics and souvenir presentation by Ho Mei Kei. Minor English grammar/Grant of Probate spelling corrected. Claims/numbers remain attributed to the historical event report rather than promoted as new current site statistics. The owner previously supplied Lecture Hall as venue. No clock time was supplied, so none was invented. Removed obsolete missing-article TODOs. Date remains absent from the listing card.
+- Article layout follows the supplied news reference: introduction, first centred photo/caption, report paragraphs, second centred photo/caption and original UTAR source link.
+- No supplied photo for these slots: home-lead-checklist, home-press-logos (hidden), about-office-exterior, about-office-interior, services-hero, talks-hero-stage, talks-audience-logos (hidden), contact-office-entrance. They retain placeholders. No unrelated image substitutions were made.
+- Validation: build + qa after each change group, 24 pages, 0 problems. Verified every local image source exists and decodes, EN/ZH photo parity, 20 connected slots, both 4:3 detail frames, article date/participants and date-free listing cards. Portrait crops visually inspected. Browser screenshot testing could not run: no installed Chromium; its download failed. Existing story/domain/other confirmation TODOs remain.
