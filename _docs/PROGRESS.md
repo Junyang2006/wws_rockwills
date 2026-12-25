@@ -79,3 +79,25 @@ Add new image slots to SLOTS in _source/build.py before using them.
 - Article layout follows the supplied news reference: introduction, first centred photo/caption, report paragraphs, second centred photo/caption and original UTAR source link.
 - No supplied photo for these slots: home-lead-checklist, home-press-logos (hidden), about-office-exterior, about-office-interior, services-hero, talks-hero-stage, talks-audience-logos (hidden), contact-office-entrance. They retain placeholders. No unrelated image substitutions were made.
 - Validation: build + qa after each change group, 24 pages, 0 problems. Verified every local image source exists and decodes, EN/ZH photo parity, 20 connected slots, both 4:3 detail frames, article date/participants and date-free listing cards. Portrait crops visually inspected. Browser screenshot testing could not run: no installed Chromium; its download failed. Existing story/domain/other confirmation TODOs remain.
+
+## 2026-12-26 — Photos, navigation and Ipoh church talk
+- Rebuilt the supplied archive before changes. QA passed on 24 pages.
+- Installed home-lead-checklist, services-hero and talks-hero-stage WebP files with matching bilingual descriptions.
+- Home portrait now has a centred unboxed caption. Borderless gold WWS switches to Back to top on scroll. Inner pages link back to the current language's homepage.
+- Removed the mobile Call/WhatsApp bar and its reserved space. Retained in-page contact links and the desktop WhatsApp shortcut.
+- Added an EN/ZH public church talk report based on the owner's account, linked above UTAR. TODO confirm church name and date. Six pending 4:3 photos in IMAGE_MANIFEST.md. Use talks-church-speaker-1 for both cover and first photo. Add files under assets/img and rebuild.
+- Build and QA passed after each change group. Final 26 pages, zero problems. Chromium checked home, talks, church report and services at 320 to 1440px in both languages, including mobile navigation and portrait contrast. Other existing content TODOs remain.
+
+## 2026-12-26 — Header spacing and expanded church report
+- Started from WWS-website-Ipoh.zip. Baseline and final build + QA passed on 26 pages.
+- WWS / TOP / HOME (WWS / 置顶 / 首页) use one fixed-width space. Widened only the header, kept links on one line, collapsed navigation below 1240px and moved the header CTA into the menu on narrower screens.
+- Added the owner's event date, time, central Ipoh location, languages, property and child planning, custody question and prizes in both languages. Church unnamed by request. Family scenarios are illustrations. No verbatim answer or custody provider supplied.
+- Seven 4:3 photos pending. The first is also the listing cover. See IMAGE_MANIFEST.md for filenames. Rebuild after installing images.
+- Chromium checked EN/ZH header widths from 320 to 1920 and navigation, scroll stability, date and seven slots at 375, 1240, 1440. Previous unrelated TODOs remain.
+
+## 2026-12-26 — Church photography, event details and Back Home
+- Baseline WWS-website-Ipoh-v2.zip. Build and QA passed before edits and after each change, 26 pages.
+- Added eight original WebP images. The dedicated talks-church-cover comes from speaker-0封面 and the QA filename was trimmed. Seven article images follow their slot names. Applied a subtle display-only SVG sharpening filter to cover, speaker-1 and QA.
+- Matched UTAR event facts and added the church council / Rockwills invitation and purpose in EN and ZH. No specific church name supplied.
+- Replaced TOP/HOME with Back Home / 返回首页. The homepage switches immediately on scroll with a fixed footprint and 120ms motion, respecting reduced motion.
+- Chromium checked navigation across widths 320–1920, both languages. At 375, 1240 and 1440 verified 1px scroll, return links, dedicated cover and seven decoded detail images. Confirmed sharpening by render comparison. Unrelated TODOs unchanged.
