@@ -268,7 +268,15 @@
     if (!header) return;
 
     // Solid header once the page is scrolled
-    function onScroll() { header.classList.toggle("is-scrolled", window.scrollY > 24); }
+    var brand = header.querySelector(".brand");
+    function onScroll() {
+      var down = window.scrollY > 0;
+      header.classList.toggle("is-scrolled", down);
+      if (brand && document.body.dataset.page === "index") {
+        var label = down ? brand.dataset.back : brand.dataset.brand;
+        if (brand.getAttribute("aria-label") !== label) brand.setAttribute("aria-label", label);
+      }
+    }
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
@@ -719,7 +727,7 @@
         lines.push((i + 1) + ". " + q.short + TXT.sep + (a ? q.options[a][1] : "-"));
       });
       lines.push("", Q.waOutro);
-      var waIcon = $(".m-bar__btn--wa svg"), iconHtml = waIcon ? waIcon.outerHTML : "";
+      var waIcon = $(".wa-float svg"), iconHtml = waIcon ? waIcon.outerHTML : "";
 
       form.hidden = true; head.hidden = true;
       result.innerHTML =
