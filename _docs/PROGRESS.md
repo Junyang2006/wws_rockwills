@@ -101,3 +101,11 @@ Add new image slots to SLOTS in _source/build.py before using them.
 - Matched UTAR event facts and added the church council / Rockwills invitation and purpose in EN and ZH. No specific church name supplied.
 - Replaced TOP/HOME with Back Home / 返回首页. The homepage switches immediately on scroll with a fixed footprint and 120ms motion, respecting reduced motion.
 - Chromium checked navigation across widths 320–1920, both languages. At 375, 1240 and 1440 verified 1px scroll, return links, dedicated cover and seven decoded detail images. Confirmed sharpening by render comparison. Unrelated TODOs unchanged.
+
+## 2026-12-26 — Approved mobile menu, footer logo and About recognition (V4)
+- Baseline: WWS-website-Ipoh-v3.zip; rebuilt and QA passed before edits.
+- Mobile header 76 → 68 CSS px (about 10.5% shorter). Gold Menu / 菜单 text with hamburger, visible Close / 关闭菜单 and fixed Back Home. Desktop header unchanged.
+- Approved hand-drawn gold Rockwills quill/wordmark beneath language selector and above the services list; the same mark above WWS in every EN/ZH footer. No opaque white logo image. Current-section marker and expandable submenus. Contact Us / 联系我们 separated by a line, with two side-by-side booking and WhatsApp buttons. Removed only the menu's phone row; footer phone/contact links remain.
+- Removed the entire personal story placeholder section on both About pages at owner's request; replaces earlier story requirements. Kept CEO Award, added Rockwills 100k Club and Rockwills Diamond Club, removed Platinum Club from About, home and JS. Award years remain unconfirmed; no invented years.
+- Changed source generator/pages, shared CSS/JS only, plus this record; generated all 26 pages. CSS/JS cache version 4. SPEC and README are historical instructions where superseded above.
+- Build + QA after navigation/footer and About/awards changes: 26 pages, 0 problems. Chromium checked responsive headers and menus in both languages at 320–1920 CSS px (17 widths), menu opening/closing, subgroup toggles, contact alignment, homepage WWS switching and return, language switching, footer mark; local images verified. Existing unrelated TODOs remain. GitHub was not modified.

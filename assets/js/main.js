@@ -3,8 +3,6 @@
 
    Placeholders still to replace before going live (search the whole folder):
      {{DOMAIN}}    live domain, e.g. https://www.example.com (no trailing slash)
-     {{STORY_EN}}  Wong Wai Sing's real story (about.html)
-     {{STORY_ZH}}  the same story in Chinese (cn/about.html)
 
    Every function below checks that its elements exist before doing anything,
    so this one file can be loaded on every page.
@@ -24,9 +22,10 @@
     years: 10,
     families: "1,000+",
     awards: [
-      // TODO: confirm exact award names and years with Wong Wai Sing, then fill in "year".
+      // TODO: confirm award years with Wong Wai Sing, then fill in "year".
       { en: "Rockwills CEO Award", zh: "Rockwills CEO Award", year: null },
-      { en: "Rockwills Platinum Club", zh: "Rockwills Platinum Club", year: null }
+      { en: "Rockwills 100k Club", zh: "Rockwills 100k Club", year: null },
+      { en: "Rockwills Diamond Club", zh: "Rockwills Diamond Club", year: null }
     ]
   };
 
@@ -305,20 +304,23 @@
     if (!toggle || !panelWrap) return;
     var panel = $(".m-nav__panel", panelWrap);
 
-    function focusables() { return $$("a[href], button:not([disabled])", panel).filter(function (el) { return el.offsetParent !== null; }); }
+    function focusables() { return $$("a[href], button:not([disabled])", panel).filter(function (el) { return el.offsetParent !== null && window.getComputedStyle(el).visibility === "visible"; }); }
     function openMenu() {
+      var home = $(".m-nav__home", panel);
+      home.textContent = document.body.dataset.page === "index" && !header.classList.contains("is-scrolled") ? "WWS" : brand.dataset.back;
       panelWrap.hidden = false;
+      panel.scrollTop = 0;
       document.body.classList.add("nav-open");
       toggle.setAttribute("aria-expanded", "true");
       toggle.setAttribute("aria-label", toggle.dataset.labelClose);
       var f = focusables(); if (f.length) f[0].focus();
     }
-    function closeMenu() {
+    function closeMenu(restoreFocus) {
       panelWrap.hidden = true;
       document.body.classList.remove("nav-open");
       toggle.setAttribute("aria-expanded", "false");
       toggle.setAttribute("aria-label", toggle.dataset.labelOpen);
-      toggle.focus();
+      if (restoreFocus !== false) toggle.focus();
     }
     toggle.addEventListener("click", openMenu);
     $(".m-nav__close", panel).addEventListener("click", closeMenu);
@@ -331,7 +333,8 @@
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
     // Close the menu when an in-page link is chosen
-    $$("a[href]", panel).forEach(function (a) { a.addEventListener("click", function () { if (!panelWrap.hidden) { panelWrap.hidden = true; document.body.classList.remove("nav-open"); toggle.setAttribute("aria-expanded", "false"); } }); });
+    $$("a[href]", panel).forEach(function (a) { a.addEventListener("click", function () { if (!panelWrap.hidden) closeMenu(false); }); });
+    window.addEventListener("resize", function () { if (window.innerWidth >= 1240 && !panelWrap.hidden) closeMenu(false); });
     // Accordion groups inside the mobile menu
     $$(".m-nav__toggle", panel).forEach(function (btn) {
       btn.addEventListener("click", function () {

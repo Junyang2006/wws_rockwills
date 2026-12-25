@@ -21,8 +21,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231C1F24'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='24' font-weight='800' text-anchor='middle' fill='%23D4A72C'%3EWWS%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="../assets/fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="../assets/css/style.css">
-<script src="../assets/js/main.js" defer></script>
+<link rel="stylesheet" href="../assets/css/style.css?v=4">
+<script src="../assets/js/main.js?v=4" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -208,19 +208,26 @@
         <a class="btn btn--primary btn--sm" href="contact.html">预约免费咨询</a>
         <a class="header-phone" href="tel:+60175736665"><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3h3.2l1.6 4.4-2.2 1.5a11 11 0 0 0 7.5 7.5l1.5-2.2L21 15.8V19a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>+60 17-573 6665</span></a>
       </div>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="打开菜单" data-label-open="打开菜单" data-label-close="关闭菜单"><span class="nav-toggle__bars" aria-hidden="true"></span></button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="打开菜单" data-label-open="打开菜单" data-label-close="关闭菜单"><span class="nav-toggle__label">菜单</span><span class="nav-toggle__bars" aria-hidden="true"></span></button>
     </div>
   </div>
 </header>
 <div class="m-nav" id="mobile-nav" hidden>
   <div class="m-nav__panel" role="dialog" aria-modal="true" aria-label="菜单">
+    <div class="m-nav__head">
+      <a class="m-nav__home" href="index.html">返回首页</a>
+      <button class="m-nav__close" type="button" aria-label="关闭菜单"><span>关闭菜单</span><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
     <div class="m-nav__top">
       <div class="lang-menu lang-menu--panel" data-lang-menu><button class="lang-menu__btn" type="button" aria-expanded="false" aria-controls="lang-list-m" aria-label="语言: 中文"><img class="flag" src="../assets/img/flags/cn.svg" alt="" width="21" height="14"><span class="lang-menu__cur">中文</span><svg class="icon icon--chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button><ul class="lang-menu__list" id="lang-list-m"><li><a href="../resources.html" lang="en" hreflang="en"><img class="flag" src="../assets/img/flags/gb.svg" alt="" width="21" height="14"><span>English</span></a></li><li><a href="resources.html" lang="zh-Hans-MY" aria-current="true"><img class="flag" src="../assets/img/flags/cn.svg" alt="" width="21" height="14"><span>中文</span><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></a></li></ul></div>
-      <button class="m-nav__close" type="button" aria-label="关闭菜单"><svg class="icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="rockwills-logo" aria-label="Rockwills — Will &amp; Trust Specialist">
+      <svg class="rockwills-logo__quill" viewBox="0 0 100 112" aria-hidden="true" focusable="false"><path d="M17 46C8 42 14 31 27 26C44 19 68 22 77 34C87 49 66 66 41 65C25 64 23 58 32 57C45 56 46 81 61 94C75 107 88 97 93 91" fill="none" stroke="#cda652" stroke-width="4.4" stroke-linecap="round"/><path d="M28 101C36 82 38 67 47 45C57 20 66 5 80 2C82 17 70 36 60 47L50 48L57 53C47 66 40 79 32 91L28 101Z" fill="#d9b75e"/><path d="M29 101Q47 49 78 5M54 45L67 43M57 36L71 34" fill="none" stroke="#6d5125" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <div class="rockwills-logo__type"><div class="rockwills-logo__wordmark">Rockwills<sup>®</sup></div><div class="rockwills-logo__tagline">Will &amp; Trust Specialist</div></div>
     </div>
     <ul class="m-nav__list">
       <li class="m-nav__group">
-        <button class="m-nav__toggle" type="button" aria-expanded="false" aria-controls="m-services">服务<svg class="icon icon--chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+        <button class="m-nav__toggle" type="button" aria-expanded="false" aria-controls="m-services"><span>我们的服务</span><span class="m-nav__meta"><svg class="icon icon--chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button>
         <ul class="m-nav__sub" id="m-services" hidden>
           <li><a href="services.html">全部服务</a></li>
             <li><a href="will-writing.html">缮写遗嘱</a></li>
@@ -230,21 +237,23 @@
             <li><a href="services.html#advisory">咨询与家族办公室</a></li>
         </ul>
       </li>
-      <li><a class="m-nav__link" href="do-i-need-a-will.html">我需要遗嘱吗？</a></li>
-      <li><a class="m-nav__link" href="talks.html">讲座</a></li>
-      <li><a class="m-nav__link" href="about.html">关于我</a></li>
+      <li><a class="m-nav__link" href="do-i-need-a-will.html"><span>我需要遗嘱吗？</span></a></li>
+      <li><a class="m-nav__link" href="talks.html"><span>讲座与活动</span></a></li>
+      <li><a class="m-nav__link" href="about.html"><span>关于黄伟成</span></a></li>
       <li class="m-nav__group">
-        <button class="m-nav__toggle" type="button" aria-expanded="false" aria-controls="m-resources">资源<svg class="icon icon--chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+        <button class="m-nav__toggle is-active" type="button" aria-expanded="false" aria-controls="m-resources"><span>实用资讯</span><span class="m-nav__meta"><span class="m-nav__current">当前页面</span><svg class="icon icon--chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button>
         <ul class="m-nav__sub" id="m-resources" hidden>
           <li><a href="resources.html#faq">常见问题</a></li>
             <li><a href="resources.html#guides">指南</a></li>
         </ul>
       </li>
     </ul>
-    <div class="m-nav__actions">
-      <a class="btn btn--primary btn--block" href="contact.html">预约免费咨询</a>
-      <a class="btn btn--whatsapp btn--block" href="https://wa.me/60175736665" data-wa><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.22 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg><span>WhatsApp</span></a>
-      <a class="m-nav__phone" href="tel:+60175736665"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3h3.2l1.6 4.4-2.2 1.5a11 11 0 0 0 7.5 7.5l1.5-2.2L21 15.8V19a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>+60 17-573 6665</span></a>
+    <div class="m-nav__contact">
+      <h2 class="m-nav__contact-title">联系我们</h2>
+      <div class="m-nav__actions">
+        <a class="btn btn--primary btn--block" href="contact.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>预约咨询</span></a>
+        <a class="btn btn--whatsapp btn--block" href="https://wa.me/60175736665" data-wa><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.22 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg><span>WhatsApp</span></a>
+      </div>
     </div>
   </div>
 </div>
@@ -396,6 +405,10 @@
   <div class="container">
     <div class="site-footer__grid">
       <div class="site-footer__brand">
+        <div class="rockwills-logo" aria-label="Rockwills — Will &amp; Trust Specialist">
+      <svg class="rockwills-logo__quill" viewBox="0 0 100 112" aria-hidden="true" focusable="false"><path d="M17 46C8 42 14 31 27 26C44 19 68 22 77 34C87 49 66 66 41 65C25 64 23 58 32 57C45 56 46 81 61 94C75 107 88 97 93 91" fill="none" stroke="#cda652" stroke-width="4.4" stroke-linecap="round"/><path d="M28 101C36 82 38 67 47 45C57 20 66 5 80 2C82 17 70 36 60 47L50 48L57 53C47 66 40 79 32 91L28 101Z" fill="#d9b75e"/><path d="M29 101Q47 49 78 5M54 45L67 43M57 36L71 34" fill="none" stroke="#6d5125" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <div class="rockwills-logo__type"><div class="rockwills-logo__wordmark">Rockwills<sup>®</sup></div><div class="rockwills-logo__tagline">Will &amp; Trust Specialist</div></div>
+    </div>
         <a class="brand brand--footer" href="index.html" aria-label="WWS 黄伟成，返回首页">
           <span class="brand__mark">WWS</span>
           <span class="brand__text"><span class="brand__name">黄伟成</span><span class="brand__title">Rockwills 持牌高级遗产规划师</span></span>

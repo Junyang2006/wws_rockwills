@@ -53,7 +53,7 @@
   --section-y: 72px;
   --gutter: 20px;
   --container: 1200px;
-  --header-h: 76px;
+  --header-h: 68px;
 
   /* shape */
   --radius: 12px;
@@ -281,42 +281,69 @@ html:not(.js) .lang-menu:hover .lang-menu__list, html:not(.js) .lang-menu:focus-
 .header-phone:hover { color: var(--gold-500); }
 @media (min-width: 1240px) { .header-phone { display: inline-flex; } }
 
-.nav-toggle {
-  width: 48px; height: 48px; border: 0; background: transparent; color: #fff; cursor: pointer;
-  display: inline-grid; place-items: center; border-radius: 8px; margin-right: -8px;
+.nav-toggle, .m-nav__close {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 44px; padding: 8px 12px; border: 1px solid var(--gold-500);
+  border-radius: 7px; background: transparent; color: var(--gold-500);
+  font: 700 0.9375rem/1.2 var(--font-body); white-space: nowrap; cursor: pointer;
 }
 @media (min-width: 1240px) { .nav-toggle { display: none; } }
 .nav-toggle__bars, .nav-toggle__bars::before, .nav-toggle__bars::after {
-  display: block; width: 26px; height: 2px; background: currentColor; border-radius: 2px; content: ""; position: relative;
+  display: block; width: 19px; height: 2px; background: currentColor; border-radius: 2px; content: ""; position: relative;
 }
-.nav-toggle__bars::before { position: absolute; top: -8px; }
-.nav-toggle__bars::after { position: absolute; top: 8px; width: 18px; }
+.nav-toggle__bars::before { position: absolute; top: -6px; }
+.nav-toggle__bars::after { position: absolute; top: 6px; }
+@media (max-width: 1239px) {
+  .site-header.is-scrolled { background: var(--ink-900); }
+}
+@media (max-width: 699px) {
+  .site-header .brand__text { display: none; }
+  .site-header .brand__switch { place-items: center start; }
+}
+@media (max-width: 579px) { .site-header .lang-menu { display: none; } }
+
+/* Shared gold brand mark — no white image rectangle. */
+.rockwills-logo { display: flex; align-items: center; gap: 7px; width: max-content; max-width: 100%; color: #d9b75e; }
+.rockwills-logo__quill { width: 48px; height: 54px; flex: none; }
+.rockwills-logo__type { min-width: 0; }
+.rockwills-logo__wordmark { font: 800 1.65rem/1.05 var(--font-head); letter-spacing: -.04em; white-space: nowrap; }
+.rockwills-logo__wordmark sup { font-size: .45em; vertical-align: super; margin-left: 2px; }
+.rockwills-logo__tagline { font: 500 .68rem/1.5 var(--font-body); border-top: 1px solid #cda652; margin-top: 4px; padding-top: 3px; white-space: nowrap; }
 
 /* Mobile menu */
 .m-nav { position: fixed; inset: 0; z-index: 200; background: rgba(10, 11, 13, .55); }
 .m-nav[hidden] { display: none; }
 .m-nav__panel {
-  position: absolute; inset: 0 0 0 auto; width: min(420px, 100%); background: var(--ink-900); color: #fff;
-  display: flex; flex-direction: column; padding: 16px var(--gutter) 24px; overflow-y: auto;
-  animation: slideIn .25s var(--ease);
+  position: absolute; inset: 0 0 0 auto; width: min(440px, 100%); background: var(--ink-900); color: #fff;
+  display: flex; flex-direction: column; padding: 0 var(--gutter) max(24px, env(safe-area-inset-bottom)); overflow-y: auto;
+  animation: slideIn .16s var(--ease);
 }
-@keyframes slideIn { from { transform: translateX(30px); opacity: 0; } to { transform: none; opacity: 1; } }
-.m-nav__top { display: flex; align-items: center; justify-content: space-between; min-height: 56px; margin-bottom: var(--s-3); }
-.m-nav__close { width: 48px; height: 48px; border: 0; background: transparent; color: #fff; display: grid; place-items: center; cursor: pointer; margin-right: -10px; }
-.m-nav__list { list-style: none; margin: 0 0 var(--s-5); padding: 0; }
+@media (max-width: 579px) { .m-nav__panel { width: 100%; } }
+@keyframes slideIn { from { transform: translateX(20px); opacity: 0; } to { transform: none; opacity: 1; } }
+.m-nav__head { min-height: var(--header-h); flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--line-dark); }
+.m-nav__home { color: var(--gold-500); font: 800 1.125rem/1.2 var(--font-head); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.m-nav__home:hover { color: #fff; }
+.m-nav__top { display: flex; align-items: center; min-height: 52px; margin-top: 6px; flex: none; position: relative; z-index: 2; }
+.m-nav__panel > .rockwills-logo { align-self: center; margin: 12px 0 16px; flex: none; }
+.m-nav__list { list-style: none; margin: 0; padding: 0; }
 .m-nav__list > li { border-bottom: 1px solid var(--line-dark); }
 .m-nav__link, .m-nav__toggle {
-  display: flex; width: 100%; align-items: center; justify-content: space-between; min-height: 60px; padding: 8px 0;
-  color: #fff; font-family: var(--font-head); font-weight: 700; font-size: 1.25rem; text-decoration: none; background: none; border: 0; cursor: pointer; text-align: left;
+  display: flex; gap: 8px; width: 100%; align-items: center; justify-content: space-between; min-height: 56px; padding: 8px 0;
+  color: #fff; font-family: var(--font-head); font-weight: 700; font-size: 1.0625rem; text-decoration: none; background: none; border: 0; cursor: pointer; text-align: left;
 }
-.m-nav__link[aria-current="page"] { color: var(--gold-500); }
+.m-nav__meta { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+.m-nav__current { font: 600 .6875rem/1.4 var(--font-body); color: var(--gold-500); background: rgba(212,167,44,.12); border-radius: 4px; padding: 3px 5px; white-space: nowrap; flex: none; }
+.m-nav__link[aria-current="page"], .m-nav__toggle.is-active { color: var(--gold-500); }
 .m-nav__toggle[aria-expanded="true"] .icon--chev { transform: rotate(180deg); }
 .m-nav__toggle .icon--chev { transition: transform .2s var(--ease); }
 .m-nav__sub { list-style: none; margin: 0 0 var(--s-3); padding: 0 0 0 var(--s-3); }
-.m-nav__sub a { display: flex; align-items: center; min-height: 46px; color: var(--on-dark-muted); text-decoration: none; font-size: 1.0625rem; }
+.m-nav__sub a { display: flex; align-items: center; min-height: 44px; color: var(--on-dark-muted); text-decoration: none; font-size: 1rem; }
 .m-nav__sub a:hover, .m-nav__sub a[aria-current="page"] { color: var(--gold-500); }
-.m-nav__actions { display: grid; gap: var(--s-3); margin-top: auto; }
-.m-nav__phone { display: inline-flex; align-items: center; justify-content: center; gap: 8px; color: #fff; text-decoration: none; font-weight: 700; min-height: 48px; }
+.m-nav__contact { margin-top: 24px; flex: none; }
+.m-nav__contact-title { color: #fff; font: 700 .9375rem/1.4 var(--font-body); padding-bottom: 10px; border-bottom: 1px solid var(--line-dark); margin: 0 0 14px; }
+.m-nav__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.m-nav__actions .btn { min-height: 48px; min-width: 0; padding: 8px 6px; font-size: .875rem; gap: 6px; line-height: 1.2; }
+.m-nav__actions .icon { flex: none; }
 body.nav-open { overflow: hidden; }
 
 /* ---------- 7. Heroes ---------- */
@@ -598,7 +625,9 @@ html[lang^="zh"] .facts__label { letter-spacing: .06em; font-size: .875rem; }
 .site-footer { background: var(--ink-950); color: var(--on-dark-muted); padding: var(--s-8) 0 var(--s-5); font-size: 0.9375rem; border-top: 3px solid var(--gold-500); }
 .site-footer__grid { display: grid; gap: var(--s-4); }
 @media (min-width: 900px) { .site-footer__grid { grid-template-columns: 1.5fr 1fr 1fr 1.2fr 1fr; gap: var(--s-5); } }
-.site-footer__brand { margin-bottom: var(--s-4); }
+.site-footer__brand { margin-bottom: var(--s-4); min-width: 0; }
+.site-footer__brand > .rockwills-logo { margin-bottom: 22px; }
+@media (min-width: 900px) and (max-width: 1100px) { .site-footer__brand .rockwills-logo__quill { width: 35px; height: 40px; } .site-footer__brand .rockwills-logo__wordmark { font-size: 1.25rem; } .site-footer__brand .rockwills-logo__tagline { font-size: .55rem; } }
 .site-footer__centre { margin: var(--s-3) 0 0; color: var(--on-dark-muted); }
 .site-footer__h { font-family: var(--font-body); font-size: 1rem; font-weight: 700; color: #fff; margin: 0 0 var(--s-3); letter-spacing: 0; }
 .site-footer__toggle { all: unset; display: flex; width: 100%; align-items: center; justify-content: space-between; min-height: 44px; cursor: pointer; }
@@ -784,7 +813,8 @@ html[lang^="zh"] .subnav__label { letter-spacing: .04em; }
 
 /* Award cards */
 .award-row { display: grid; gap: var(--s-4); list-style: none; padding: 0; margin: 0; }
-@media (min-width: 640px) { .award-row { grid-template-columns: repeat(2, minmax(0, 360px)); } }
+@media (min-width: 640px) { .award-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .award-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .award { display: flex; align-items: center; gap: var(--s-3); background: var(--ink-900); color: #fff; border-radius: var(--radius); padding: var(--s-4) var(--s-5); }
 .award .icon { width: 44px; height: 44px; color: var(--gold-500); flex: none; stroke-width: 1.5; }
 .award strong { color: #fff; font-family: var(--font-head); font-size: 1.125rem; display: block; }

@@ -358,6 +358,14 @@ def lang_menu(lang, page, where):
             f'<ul class="lang-menu__list" id="lang-list-{where}">{"".join(items)}</ul></div>')
 
 
+def rockwills_logo_html():
+    # Owner-approved, simplified gold interpretation of the Rockwills mark.
+    return """<div class="rockwills-logo" aria-label="Rockwills — Will &amp; Trust Specialist">
+      <svg class="rockwills-logo__quill" viewBox="0 0 100 112" aria-hidden="true" focusable="false"><path d="M17 46C8 42 14 31 27 26C44 19 68 22 77 34C87 49 66 66 41 65C25 64 23 58 32 57C45 56 46 81 61 94C75 107 88 97 93 91" fill="none" stroke="#cda652" stroke-width="4.4" stroke-linecap="round"/><path d="M28 101C36 82 38 67 47 45C57 20 66 5 80 2C82 17 70 36 60 47L50 48L57 53C47 66 40 79 32 91L28 101Z" fill="#d9b75e"/><path d="M29 101Q47 49 78 5M54 45L67 43M57 36L71 34" fill="none" stroke="#6d5125" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <div class="rockwills-logo__type"><div class="rockwills-logo__wordmark">Rockwills<sup>®</sup></div><div class="rockwills-logo__tagline">Will &amp; Trust Specialist</div></div>
+    </div>"""
+
+
 def header_html(lang, page):
     t = T[lang]; n = t["nav"]; key = NAV_KEY.get(page)
     links = nav_links(lang, page)
@@ -375,14 +383,18 @@ def header_html(lang, page):
                 f'          <button class="main-nav__link main-nav__toggle{active}" type="button" aria-expanded="false" aria-controls="dd-{k}">{label}{icon("chevron", 16, "icon icon--chev")}</button>\n'
                 f'          <ul class="dropdown" id="dd-{k}">\n            {dropdown_items(items, page)}\n          </ul>\n        </li>')
 
+    def m_badge(k):
+        return f'<span class="m-nav__current">{"Current" if lang == "en" else "当前页面"}</span>' if key == k else ""
+
     def m_group(k, label, items):
+        active = " is-active" if key == k else ""
         return (f'<li class="m-nav__group">\n'
-                f'        <button class="m-nav__toggle" type="button" aria-expanded="false" aria-controls="m-{k}">{label}{icon("chevron", 20, "icon icon--chev")}</button>\n'
+                f'        <button class="m-nav__toggle{active}" type="button" aria-expanded="false" aria-controls="m-{k}"><span>{label}</span><span class="m-nav__meta">{m_badge(k)}{icon("chevron", 20, "icon icon--chev")}</span></button>\n'
                 f'        <ul class="m-nav__sub" id="m-{k}" hidden>\n          {dropdown_items(items, page)}\n        </ul>\n      </li>')
 
     def m_link(k, href, label):
         cur = ' aria-current="page"' if key == k else ""
-        return f'<li><a class="m-nav__link" href="{href}"{cur}>{label}</a></li>'
+        return f'<li><a class="m-nav__link" href="{href}"{cur}><span>{label}</span>{m_badge(k)}</a></li>'
 
     home = page == "index"
     back = "Back Home" if lang == "en" else "返回首页"
@@ -409,27 +421,33 @@ def header_html(lang, page):
         <a class="btn btn--primary btn--sm" href="contact.html">{t['cta']}</a>
         <a class="header-phone" href="{TEL}">{icon('phone', 16)}<span>{PHONE_DISPLAY}</span></a>
       </div>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="{t['menu_open']}" data-label-open="{t['menu_open']}" data-label-close="{t['menu_close']}"><span class="nav-toggle__bars" aria-hidden="true"></span></button>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="{t['menu_open']}" data-label-open="{t['menu_open']}" data-label-close="{t['menu_close']}"><span class="nav-toggle__label">{t['menu']}</span><span class="nav-toggle__bars" aria-hidden="true"></span></button>
     </div>
   </div>
 </header>
 <div class="m-nav" id="mobile-nav" hidden>
   <div class="m-nav__panel" role="dialog" aria-modal="true" aria-label="{t['menu']}">
+    <div class="m-nav__head">
+      <a class="m-nav__home" href="{'#page-top' if home else 'index.html'}">{back}</a>
+      <button class="m-nav__close" type="button" aria-label="{t['menu_close']}"><span>{'Close' if lang == 'en' else '关闭菜单'}</span>{icon('close', 20)}</button>
+    </div>
     <div class="m-nav__top">
       {lang_m}
-      <button class="m-nav__close" type="button" aria-label="{t['menu_close']}">{icon('close', 26)}</button>
     </div>
+    {rockwills_logo_html()}
     <ul class="m-nav__list">
-      {m_group('services', n['services'], links['services'])}
+      {m_group('services', 'Our Services' if lang == 'en' else '我们的服务', links['services'])}
       {m_link('need', 'do-i-need-a-will.html', n['need'])}
-      {m_link('talks', 'talks.html', n['talks'])}
-      {m_link('about', 'about.html', n['about'])}
-      {m_group('resources', n['resources'], links['resources'])}
+      {m_link('talks', 'talks.html', 'Talks &amp; Events' if lang == 'en' else '讲座与活动')}
+      {m_link('about', 'about.html', 'About Wong Wai Sing' if lang == 'en' else '关于黄伟成')}
+      {m_group('resources', n['resources'] if lang == 'en' else '实用资讯', links['resources'])}
     </ul>
-    <div class="m-nav__actions">
-      <a class="btn btn--primary btn--block" href="contact.html">{t['cta']}</a>
-      <a class="btn btn--whatsapp btn--block" href="{WA}" data-wa>{icon('whatsapp', 20)}<span>{t['whatsapp']}</span></a>
-      <a class="m-nav__phone" href="{TEL}">{icon('phone', 18)}<span>{PHONE_DISPLAY}</span></a>
+    <div class="m-nav__contact">
+      <h2 class="m-nav__contact-title">{'Contact Us' if lang == 'en' else '联系我们'}</h2>
+      <div class="m-nav__actions">
+        <a class="btn btn--primary btn--block" href="contact.html">{icon('calendar', 18)}<span>{'Book Consult' if lang == 'en' else '预约咨询'}</span></a>
+        <a class="btn btn--whatsapp btn--block" href="{WA}" data-wa>{icon('whatsapp', 20)}<span>{t['whatsapp']}</span></a>
+      </div>
     </div>
   </div>
 </div>
@@ -446,6 +464,7 @@ def footer_html(lang, page):
   <div class="container">
     <div class="site-footer__grid">
       <div class="site-footer__brand">
+        {rockwills_logo_html()}
         <a class="brand brand--footer" href="index.html" aria-label="{t['brand_label']}">
           <span class="brand__mark">WWS</span>
           <span class="brand__text"><span class="brand__name">{t['name']}</span><span class="brand__title">{t['brand_title']}</span></span>
@@ -591,8 +610,8 @@ def head_html(lang, page, meta, body):
 <link rel="icon" href="{FAVICON}">
 <link rel="preload" href="{a}assets/fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="{a}assets/css/style.css">
-<script src="{a}assets/js/main.js" defer></script>{extra}
+<link rel="stylesheet" href="{a}assets/css/style.css?v=4">
+<script src="{a}assets/js/main.js?v=4" defer></script>{extra}
 </head>"""
 
 
