@@ -24,7 +24,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "_source" / "pages"
 
 PAGES = ["index", "about", "services", "will-writing", "trusts", "do-i-need-a-will",
-         "talks", "talk-utar-will-trust", "resources", "contact", "privacy", "404"]
+         "talks", "talk-ipoh-church", "talk-utar-will-trust", "resources", "contact", "privacy", "404"]
 
 # ---------------------------------------------------------------------------
 # Fixed business data (must match _docs/SPEC.md)
@@ -113,7 +113,7 @@ T = {
 NAV_KEY = {
     "index": None, "about": "about", "services": "services", "will-writing": "services",
     "trusts": "services", "do-i-need-a-will": "need", "talks": "talks",
-    "talk-utar-will-trust": "talks", "resources": "resources", "contact": None, "privacy": None, "404": None,
+    "talk-ipoh-church": "talks", "talk-utar-will-trust": "talks", "resources": "resources", "contact": None, "privacy": None, "404": None,
 }
 # Which dropdown link is the current page
 DROPDOWN_CURRENT = {"services": "services.html", "will-writing": "will-writing.html",
@@ -193,12 +193,12 @@ SLOTS = {
     "home-strip-talk": ("4/3", "1200 x 900", "Wong Wai Sing giving a talk to a group"),
     "home-strip-signing": ("4/3", "1200 x 900", "A client signing a document (no personal data visible)"),
     "home-meet-portrait": ("3/4", "1200 x 1600", "Wong Wai Sing, tall portrait, at the office, friendly"),
-    "home-lead-checklist": ("1/1", "1200 x 1200", "The Personal Assets Inventory Booklet or a checklist on a desk"),
+    "home-lead-checklist": ("1/1", "1200 x 1200", "A handwritten checklist and pen on a desk"),
     "home-press-logos": ("8/1", "1600 x 200", "Logos of media that featured Wong Wai Sing (only with real features)"),
     "about-hero-portrait": ("4/5", "1200 x 1500 (PNG with transparent background)", "Wong Wai Sing, cut-out portrait (can be a different pose from the home page)"),
     "about-office-exterior": ("16/9", "1600 x 900", "Outside of the service centre at AEON Big Falim, sign clearly visible"),
     "about-office-interior": ("16/9", "1600 x 900", "Inside the service centre: consultation area"),
-    "services-hero": ("4/3", "1600 x 1200", "A consultation across a table: Wong Wai Sing with a couple, documents on the table"),
+    "services-hero": ("4/3", "1600 x 1200", "A person signing a document"),
     "services-custody-vault": ("4/3", "1600 x 1200", "A secure document vault or safe (Rockwills custody centre photo if Rockwills allows)"),
     "services-estate-admin": ("4/3", "1600 x 1200", "Family members discussing paperwork calmly with an adviser"),
     "services-advisory": ("4/3", "1600 x 1200", "Business owner(s) in a meeting about succession planning"),
@@ -207,8 +207,16 @@ SLOTS = {
     "will-foreign": ("4/3", "1600 x 1200", "A family with overseas ties: e.g. a map, passports or a property abroad"),
     "trusts-hero": ("4/3", "1600 x 1200", "A parent with a young child, warm and protective"),
     "trusts-insurance-spotlight": ("4/3", "1600 x 1200", "A couple reviewing an insurance policy together"),
-    "talks-hero-stage": ("4/3", "1600 x 1200", "Wong Wai Sing presenting to an audience, slides visible behind him"),
+    "talks-hero-stage": ("4/3", "1600 x 1200", "Rows of red seats in an auditorium"),
     "talks-audience-logos": ("8/1", "1600 x 200", "Logos of organisations he has spoken for (only with their permission); section stays hidden until then"),
+    "talks-church-cover": ("4/3", "1200 x 900", "Wong Wai Sing addressing the congregation in central Ipoh."),
+    "talks-church-speaker-1": ("4/3", "1200 x 900", "Wong Wai Sing speaks to the congregation in Ipoh."),
+    "talks-church-speaker-2": ("4/3", "1200 x 900", "Wong discusses the needs of children and other family members."),
+    "talks-church-speaker-3": ("4/3", "1200 x 900", "Wong explains how trusts can help families plan for the future."),
+    "talks-church-qa": ("4/3", "1200 x 900", "A member of the audience asks a question about wills."),
+    "talks-church-draw": ("4/3", "1200 x 900", "The name of a lucky draw winner is read out."),
+    "talks-church-prize": ("4/3", "1200 x 900", "A winner receives a prize."),
+    "talks-church-gift": ("4/3", "1200 x 900", "The church organisers present Wong with a thank-you gift."),
     "talks-utar-cover": ("4/3", "1200 x 900", "Cover photo of the UTAR Will and Trust planning talk"),
     "talks-utar-detail-1": ("4/3", "1200 x 900", "Wong Wai Sing presenting at the UTAR lecture hall"),
     "talks-utar-detail-2": ("4/3", "1200 x 900", "Audience or group photo from the same UTAR talk"),
@@ -376,12 +384,14 @@ def header_html(lang, page):
         cur = ' aria-current="page"' if key == k else ""
         return f'<li><a class="m-nav__link" href="{href}"{cur}>{label}</a></li>'
 
+    home = page == "index"
+    back = "Back Home" if lang == "en" else "返回首页"
     return f"""<a class="skip-link" href="#main">{t['skip']}</a>
 <!-- ===== HEADER START ===== -->
 <header class="site-header" data-header>
   <div class="container site-header__inner">
-    <a class="brand" href="index.html" aria-label="{t['brand_label']}">
-      <span class="brand__mark">WWS</span>
+    <a class="brand" href="{'#page-top' if home else 'index.html'}" aria-label="{back}" data-back="{back}" data-brand="{t['brand_label']}">
+      <span class="brand__switch"><span class="brand__mark">WWS</span><span class="brand__back">{back}</span></span>
       <span class="brand__text"><span class="brand__name">{t['name']}</span><span class="brand__title">{t['brand_title']}</span></span>
     </a>
     <nav class="main-nav" aria-label="{t['main_nav']}">
@@ -487,10 +497,7 @@ def footer_html(lang, page):
 </footer>
 <!-- ===== FOOTER END ===== -->
 <a class="wa-float" href="{WA}" data-wa aria-label="{t['float_wa']}">{icon('whatsapp', 30)}</a>
-<nav class="m-bar" aria-label="{t['call']} / WhatsApp">
-  <a class="m-bar__btn m-bar__btn--call" href="{TEL}">{icon('phone', 20)}<span>{t['call']}</span></a>
-  <a class="m-bar__btn m-bar__btn--wa" href="{WA}" data-wa>{icon('whatsapp', 20)}<span>{t['whatsapp']}</span></a>
-</nav>"""
+ """
 
 
 def business_jsonld(lang):
@@ -631,7 +638,7 @@ def build_page(lang, page):
     body = expand(m.group(2), lang, page)
     topic = html.escape(meta.get("wa_topic", ""), quote=True)
     out = (head_html(lang, page, meta, body) +
-           f'\n<body class="page-{page}" data-page="{page}" data-wa-topic="{topic}">\n' +
+           f'\n<body id="page-top" class="page-{page}" data-page="{page}" data-wa-topic="{topic}">\n' +
            header_html(lang, page) +
            f'\n<main id="main">\n{body.strip()}\n</main>\n' +
            footer_html(lang, page) + "\n</body>\n</html>\n")
