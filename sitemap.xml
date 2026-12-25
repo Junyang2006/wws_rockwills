@@ -71,6 +71,16 @@
     <xhtml:link rel="alternate" hreflang="zh-Hans-MY" href="{{DOMAIN}}/cn/talks.html"/>
   </url>
   <url>
+    <loc>{{DOMAIN}}/talk-ipoh-church.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="{{DOMAIN}}/talk-ipoh-church.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans-MY" href="{{DOMAIN}}/cn/talk-ipoh-church.html"/>
+  </url>
+  <url>
+    <loc>{{DOMAIN}}/cn/talk-ipoh-church.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="{{DOMAIN}}/talk-ipoh-church.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans-MY" href="{{DOMAIN}}/cn/talk-ipoh-church.html"/>
+  </url>
+  <url>
     <loc>{{DOMAIN}}/talk-utar-will-trust.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="{{DOMAIN}}/talk-utar-will-trust.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans-MY" href="{{DOMAIN}}/cn/talk-utar-will-trust.html"/>
