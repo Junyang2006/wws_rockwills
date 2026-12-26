@@ -854,6 +854,8 @@ html[lang^="zh"] .subnav__label { letter-spacing: .04em; }
 .h3-size { font-size: 1.375rem; }
 .cta-band .lead { color: var(--on-dark-muted); max-width: 640px; margin-inline: auto; }
 .svc-detail { scroll-margin-top: 52px; }
+.page-services .svc-detail { padding-top: calc(var(--section-y) * .72); }
+.page-services .svc-detail.section--tight { padding-top: calc(var(--section-y) * .44); }
 
 /* ---------- 21b. Stage 3 components ---------- */
 /* Self-check quiz */
@@ -1073,3 +1075,59 @@ html[lang^="zh"] .quiz__res-label { letter-spacing: .04em; font-size: 0.9375rem;
 [data-slot="talks-church-cover"] > img,
 [data-slot="talks-church-speaker-1"] > img,
 [data-slot="talks-church-qa"] > img { filter:url("#church-detail"); }
+
+/* Home: fixed title footprint across all three messages. */
+.hero::before, .hero::after, .hero__media::before { content:none; }
+.hero .home-lines { display:grid; margin:0 0 18px; font-size:clamp(2rem, 8.8vw, 3.5rem); }
+.home-line { grid-area:1/1; align-self:center; min-width:0; }
+.home-line[aria-hidden="true"] { visibility:hidden; }
+.home-line .slogan { display:block; color:var(--gold-500); font-size:inherit; line-height:1.08; padding-right:0; text-wrap:balance; }
+.home-line .slogan__q--open { opacity:.9; }
+.home-sub { display:block; margin:12px 0 0; font-size:1.18rem; font-weight:600; line-height:1.45; letter-spacing:normal; }
+.hero__intro, .hero__text { max-width: 62ch; font-size:1.0625rem; line-height:1.6; margin-bottom:16px; }
+@media (min-width:900px) {
+  .hero .home-lines { font-size:clamp(2.3rem,4.1vw,3.5rem); }
+  .hero__media { align-self:center; }
+}
+@media (max-width:899px) {
+  .hero__grid { gap:36px; }
+  .hero__media { padding:36px 0 14px; background:#f9f6ed; box-shadow:0 0 0 100vmax #f9f6ed; clip-path:inset(0 -100vmax); }
+  .hero__badge strong { color:var(--ink-900); }
+  .hero__badge span { color:var(--ink-700); }
+  .hero__badge em { color:var(--gold-700); }
+  .hero .facts { margin-top:0; }
+}
+
+/* Compact header mark, independent of menu and footer branding. */
+.site-header .rockwills-logo { gap:4px; }
+.site-header .rockwills-logo__quill { width:34px; height:40px; }
+.site-header .rockwills-logo__wordmark { font-size:1.19rem; }
+@media (min-width:1240px) {
+  .site-header__inner { justify-content:center; max-width:1650px; }
+  .site-header .brand { gap:10px; }
+}
+@media (min-width:1240px) and (max-width:1450px) {
+  .site-header__inner { gap:10px; padding-inline:16px; }
+  .site-header .main-nav__link { padding-inline:6px; font-size:.875rem; }
+  .site-header .brand__title { font-size:.69rem; }
+  .site-header .rockwills-logo__wordmark { font-size:1rem; }
+  .site-header .header-actions { gap:10px; }
+}
+@media (max-width:1239px) {
+  .site-header .brand { gap:6px; }
+  .site-header .rockwills-logo__type, .site-header .header-cta, .wa-float { display:none; }
+  .site-header .rockwills-logo__quill { width:29px; height:36px; }
+  .page-hero .btn-row > .btn--whatsapp,
+  .page-hero .btn-row > .btn--primary[href^="contact.html"],
+  .page-hero .btn-row:has(.btn--primary[href^="contact.html"]) { display:none; }
+}
+@media (min-width:1240px) and (max-width:1359px) {
+  .site-header .header-cta .btn { font-size:.85rem; padding-inline:12px; }
+  .site-header .main-nav__link { padding-inline:4px; }
+  .site-header .brand { gap:6px; }
+  .site-header .rockwills-logo__quill { width:28px; }
+}
+@media (max-width:359px) {
+  .site-header__inner { gap:8px; padding-inline:12px; }
+  .site-header .nav-toggle { padding-inline:8px; }
+}

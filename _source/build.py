@@ -258,6 +258,8 @@ def slot_html(name, aria, page, lang, extra_cls=""):
 #   key: (English line, Chinese line under it on cn/ pages, attribution or None)
 #   Use in a page body: [[quote:key]]  or  [[quote:key|md]] (medium size)
 QUOTES = {
+    "wishes": ("Making your wishes come true!", "让您的心愿成真。", None),
+    "future": ("I plan ahead for your bright future.", "为您的美好未来，提前做好规划。", None),
     "plan": ("I plan ahead for your bright future", "我提早规划，为你的美好未来。", None),
     "foreign": ("I want to protect my foreign assets", "我想保障我的海外资产。", None),
     "custody": ("I want my Will kept in a safe place", "我想把遗嘱放在安全的地方。", None),
@@ -286,6 +288,15 @@ def quote_html(key, lang, size=""):
 
 
 def slogan_html(lang, size=""):
+    if size == "home":
+        lines = [QUOTES["wishes"][:2], ("I want you to always have the best.", T[lang]["slogan_sub"]), QUOTES["future"][:2]]
+        slides = []
+        for i, (text, translation) in enumerate(lines):
+            subline = f'<span class="home-sub">{translation}</span>' if lang == "zh" else ""
+            slides.append(f'<span class="home-line" aria-hidden="{str(bool(i)).lower()}">'
+                          f'<span class="slogan" lang="en"><span class="slogan__q slogan__q--open" aria-hidden="true">‘</span>'
+                          f'<span class="slogan__text">{text}</span><span class="slogan__q slogan__q--close" aria-hidden="true">’</span></span>{subline}</span>')
+        return '<h1 id="hero-title" class="home-lines">' + "".join(slides) + '</h1>' 
     sub = T[lang]["slogan_sub"]
     sub_html = f'<span class="slogan__sub">{sub}</span>' if sub else ""
     cls = "slogan" + (f" slogan--{size}" if size else "")
@@ -358,12 +369,17 @@ def lang_menu(lang, page, where):
             f'<ul class="lang-menu__list" id="lang-list-{where}">{"".join(items)}</ul></div>')
 
 
-def rockwills_logo_html():
+def rockwills_logo_html(compact=False):
     # Owner-approved, simplified gold interpretation of the Rockwills mark.
-    return """<div class="rockwills-logo" aria-label="Rockwills — Will &amp; Trust Specialist">
+    mark = """<div class="rockwills-logo" aria-label="Rockwills — Will &amp; Trust Specialist">
       <svg class="rockwills-logo__quill" viewBox="0 0 100 112" aria-hidden="true" focusable="false"><path d="M17 46C8 42 14 31 27 26C44 19 68 22 77 34C87 49 66 66 41 65C25 64 23 58 32 57C45 56 46 81 61 94C75 107 88 97 93 91" fill="none" stroke="#cda652" stroke-width="4.4" stroke-linecap="round"/><path d="M28 101C36 82 38 67 47 45C57 20 66 5 80 2C82 17 70 36 60 47L50 48L57 53C47 66 40 79 32 91L28 101Z" fill="#d9b75e"/><path d="M29 101Q47 49 78 5M54 45L67 43M57 36L71 34" fill="none" stroke="#6d5125" stroke-width="1.5" stroke-linecap="round"/></svg>
       <div class="rockwills-logo__type"><div class="rockwills-logo__wordmark">Rockwills<sup>®</sup></div><div class="rockwills-logo__tagline">Will &amp; Trust Specialist</div></div>
     </div>"""
+
+
+    if compact:
+        return mark.replace(' — Will &amp; Trust Specialist', '').replace('<div class="rockwills-logo__tagline">Will &amp; Trust Specialist</div>', '')
+    return mark
 
 
 def header_html(lang, page):
@@ -403,6 +419,7 @@ def header_html(lang, page):
 <header class="site-header" data-header>
   <div class="container site-header__inner">
     <a class="brand" href="{'#page-top' if home else 'index.html'}" aria-label="{back}" data-back="{back}" data-brand="{t['brand_label']}">
+      {rockwills_logo_html(compact=True)}
       <span class="brand__switch"><span class="brand__mark">WWS</span><span class="brand__back">{back}</span></span>
       <span class="brand__text"><span class="brand__name">{t['name']}</span><span class="brand__title">{t['brand_title']}</span></span>
     </a>
@@ -610,8 +627,8 @@ def head_html(lang, page, meta, body):
 <link rel="icon" href="{FAVICON}">
 <link rel="preload" href="{a}assets/fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="{a}assets/css/style.css?v=4">
-<script src="{a}assets/js/main.js?v=4" defer></script>{extra}
+<link rel="stylesheet" href="{a}assets/css/style.css?v=5">
+<script src="{a}assets/js/main.js?v=5" defer></script>{extra}
 </head>"""
 
 

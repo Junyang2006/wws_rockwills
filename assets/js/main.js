@@ -262,6 +262,23 @@
   function waUrl(text) { return "https://wa.me/" + SITE.whatsappNumber + "?text=" + encodeURIComponent(text); }
 
   /* ---------- 1. Header: sticky background, dropdowns, mobile menu ---------- */
+  function initHomeLines() {
+    var lines = $$(".home-line");
+    if (!lines.length) return;
+    var index = 0;
+    function next() {
+      try {
+        index = (Number(sessionStorage.getItem("wws.home.next")) || 0) % lines.length;
+        sessionStorage.setItem("wws.home.next", String((index + 1) % lines.length));
+      } catch (_) { /* Use the in-memory index when storage is unavailable. */ }
+      lines.forEach(function (line, i) { line.setAttribute("aria-hidden", String(i !== index)); });
+      index = (index + 1) % lines.length;
+    }
+    next();
+    window.addEventListener("pageshow", function (event) { if (event.persisted) next(); });
+    $$('a[href="#page-top"]').forEach(function (link) { link.addEventListener("click", next); });
+  }
+
   function initNav() {
     var header = $("[data-header]");
     if (!header) return;
@@ -769,6 +786,7 @@
   /* ---------- Start ---------- */
   document.documentElement.classList.add("js");
   function start() {
+    initHomeLines();
     initNav(); initLangMenu(); initReveal(); initCounters(); initCarousel(); initAccordion();
     initWhatsApp(); initForms(); renderGuides(); initFilter(); initSubnav(); initFaqSearch(); initCompare(); initCopy();
     initSelfCheck(); setYear();
