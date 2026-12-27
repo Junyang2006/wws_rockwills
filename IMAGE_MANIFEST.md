@@ -14,8 +14,8 @@ Every photo the website needs. Each slot is used by both the English page and th
 | home-lead-checklist | index.html | 1:1 | 1200 x 1200 | A handwritten checklist and pen on a desk | home-lead-checklist.webp | A handwritten checklist and pen on a desk | 桌上的手写清单和笔 |
 | home-press-logos | index.html | 8:1 | 1600 x 200 | Logos of media that featured Wong Wai Sing (only with real features) | home-press-logos.webp | Logos of media that have featured Wong Wai Sing | 曾报道黄伟成的媒体标志 |
 | about-hero-portrait | about.html | 4:5 | 1200 x 1500 (PNG with transparent background) | Wong Wai Sing, cut-out portrait (can be a different pose from the home page) | about-hero-portrait.webp | Portrait of Wong Wai Sing | 黄伟成的个人照 |
-| about-office-exterior | about.html | 16:9 | 1600 x 900 | Outside of the service centre at AEON Big Falim, sign clearly visible | about-office-exterior.webp | The Rockwills service centre at AEON Big Falim, Ipoh | 位于怡保 AEON Big Falim 的 Rockwills 服务中心 |
-| about-office-interior | about.html | 16:9 | 1600 x 900 | Inside the service centre: consultation area | about-office-interior.webp | Inside the service centre, where consultations take place | 服务中心内部，进行咨询的地方 |
+| about-office-exterior | about.html | 1:1 | 1254 x 1254 | Outside of the service centre at AEON Big Falim, sign clearly visible | about-office-exterior.webp | The Rockwills service centre at AEON Big Falim, Ipoh | 位于怡保 AEON Big Falim 的 Rockwills 服务中心 |
+| about-office-interior | about.html | 4:3 | 1448 x 1086 | Inside the service centre: consultation area | about-office-interior.webp | Inside the service centre, where consultations take place | 服务中心内部，进行咨询的地方 |
 | services-hero | services.html | 4:3 | 1600 x 1200 | A person signing a document | services-hero.webp | A person signing a document | 在文件上签字 |
 | services-custody-vault | services.html | 4:3 | 1600 x 1200 | A secure document vault or safe (Rockwills custody centre photo if Rockwills allows) | services-custody-vault.webp | A vault door, illustrating secure document custody | 保管库门，示意文件安全保管 |
 | services-estate-admin | services.html | 4:3 | 1600 x 1200 | Family members discussing paperwork calmly with an adviser | services-estate-admin.webp | A legal professional reviewing documents | 法律专业人员审阅文件 |
@@ -39,6 +39,6 @@ Every photo the website needs. Each slot is used by both the English page and th
 | talks-utar-detail-1 | talk-utar-will-trust.html | 4:3 | 1200 x 900 | Wong Wai Sing presenting at the UTAR lecture hall | talks-utar-detail-1.webp | Wai Sing speaking about unclaimed assets. | 黄伟成在讲座中谈及未领取资产。 |
 | talks-utar-detail-2 | talk-utar-will-trust.html | 4:3 | 1200 x 900 | Audience or group photo from the same UTAR talk | talks-utar-detail-2.webp | CEE staff Ho Mei Kei presenting souvenirs to the speakers. | CEE 职员 Ho Mei Kei 向两位讲者颁赠纪念品。 |
 | contact-portrait | contact.html | 1:1 | 800 x 800 | Wong Wai Sing, friendly head-and-shoulders portrait (shown small and round) | contact-portrait.webp | Wong Wai Sing | 黄伟成 |
-| contact-office-entrance | contact.html | 16:9 | 1600 x 900 | The service centre entrance at AEON Big Falim, so visitors recognise the shopfront | contact-office-entrance.webp | Entrance of the Rockwills service centre at AEON Big Falim | 位于 AEON Big Falim 的 Rockwills 服务中心入口 |
+| contact-office-entrance | contact.html | 1:1 | 1254 x 1254 | The service centre entrance at AEON Big Falim, so visitors recognise the shopfront | contact-office-entrance.webp | Entrance of the Rockwills service centre at AEON Big Falim | 位于 AEON Big Falim 的 Rockwills 服务中心入口 |
 
 Also needed: `og-default.jpg` (1200 x 630) — the preview image when the site is shared on WhatsApp or Facebook.

@@ -196,8 +196,8 @@ SLOTS = {
     "home-lead-checklist": ("1/1", "1200 x 1200", "A handwritten checklist and pen on a desk"),
     "home-press-logos": ("8/1", "1600 x 200", "Logos of media that featured Wong Wai Sing (only with real features)"),
     "about-hero-portrait": ("4/5", "1200 x 1500 (PNG with transparent background)", "Wong Wai Sing, cut-out portrait (can be a different pose from the home page)"),
-    "about-office-exterior": ("16/9", "1600 x 900", "Outside of the service centre at AEON Big Falim, sign clearly visible"),
-    "about-office-interior": ("16/9", "1600 x 900", "Inside the service centre: consultation area"),
+    "about-office-exterior": ("1/1", "1254 x 1254", "Outside of the service centre at AEON Big Falim, sign clearly visible"),
+    "about-office-interior": ("4/3", "1448 x 1086", "Inside the service centre: consultation area"),
     "services-hero": ("4/3", "1600 x 1200", "A person signing a document"),
     "services-custody-vault": ("4/3", "1600 x 1200", "A secure document vault or safe (Rockwills custody centre photo if Rockwills allows)"),
     "services-estate-admin": ("4/3", "1600 x 1200", "Family members discussing paperwork calmly with an adviser"),
@@ -221,7 +221,7 @@ SLOTS = {
     "talks-utar-detail-1": ("4/3", "1200 x 900", "Wong Wai Sing presenting at the UTAR lecture hall"),
     "talks-utar-detail-2": ("4/3", "1200 x 900", "Audience or group photo from the same UTAR talk"),
     "contact-portrait": ("1/1", "800 x 800", "Wong Wai Sing, friendly head-and-shoulders portrait (shown small and round)"),
-    "contact-office-entrance": ("16/9", "1600 x 900", "The service centre entrance at AEON Big Falim, so visitors recognise the shopfront"),
+    "contact-office-entrance": ("1/1", "1254 x 1254", "The service centre entrance at AEON Big Falim, so visitors recognise the shopfront"),
 }
 
 SLOT_USES = {}  # filled during build: slot -> {pages, alt_en, alt_zh}
@@ -627,7 +627,7 @@ def head_html(lang, page, meta, body):
 <link rel="icon" href="{FAVICON}">
 <link rel="preload" href="{a}assets/fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="{a}assets/css/style.css?v=5">
+<link rel="stylesheet" href="{a}assets/css/style.css?v=6">
 <script src="{a}assets/js/main.js?v=5" defer></script>{extra}
 </head>"""
 
